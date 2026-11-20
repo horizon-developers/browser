@@ -153,7 +153,25 @@ public sealed partial class WindowChrome : Window, INotifyPropertyChanged
         {
             SelectedTab = item;
             TabContentHost.Content = item.WebContentInstance;
+
+            // Switching tabs hands the keyboard to the new tab like in other browsers, so typing reaches the page right away.
+            // Not while the user is arrowing through the tab list though, that would pull them out of it after every step
+            bool isArrowingThroughTabs = listView.XamlRoot is XamlRoot xamlRoot
+                && FocusManager.GetFocusedElement(xamlRoot) is ListViewItem { FocusState: FocusState.Keyboard } focusedTab
+                && listView.IndexFromContainer(focusedTab) != -1;
+            if (!isArrowingThroughTabs)
+            {
+                item.WebContentInstance?.FocusContent();
+            }
         }
+    }
+
+    /// <summary>
+    /// Gives keyboard focus back to the current tab, e.g. once a window that was opened on top of this one closed
+    /// </summary>
+    public void FocusSelectedTab()
+    {
+        SelectedTab?.WebContentInstance?.FocusContent();
     }
 
     private void CloseTabButton_Click(object sender, RoutedEventArgs e)

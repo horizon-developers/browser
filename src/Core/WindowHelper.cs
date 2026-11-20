@@ -131,6 +131,17 @@ public static class WindowHelper
         MainWindow.Activate();
     }
 
+    /// <summary>
+    /// Brings the main window back once one of its modal windows (settings, favorites manager) closed.
+    /// Windows only reactivates the window itself, so the current tab is focused again for typing to reach the page
+    /// </summary>
+    static public void ReturnFromModalWindow()
+    {
+        MainWindow.Activate();
+        // Queued so it runs once the modal window is gone and the main window takes input again
+        _ = MainWindow.DispatcherQueue.TryEnqueue(MainWindow.FocusSelectedTab);
+    }
+
     static public void RestoreMainWindow()
     {
         if (MainWindow == null)

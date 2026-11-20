@@ -114,6 +114,7 @@
                 Padding="0,-5,0,0"
                 HorizontalAlignment="Stretch"
                 VerticalAlignment="Center"
+                AllowFocusOnInteraction="False"
                 Click="UrlBoxButton_Click"
                 Content="{x:Bind SelectedTab.Domain, Mode=OneWay}" />
             <Button

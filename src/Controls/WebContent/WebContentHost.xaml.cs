@@ -103,6 +103,7 @@ public sealed partial class WebContentHost : Page, IDisposable
             // navigating here first would make WebView2 reject it as the new window
             WebContentControl.Visibility = Visibility.Visible;
             _newWindowTarget.TrySetResult(sender.CoreWebView2);
+            TryApplyPendingFocus();
             return;
         }
 
@@ -110,6 +111,7 @@ public sealed partial class WebContentHost : Page, IDisposable
         {
             sender.Source = new Uri(WCHVM.LaunchUrl);
             WebContentControl.Visibility = Visibility.Visible;
+            TryApplyPendingFocus();
             return;
         }
         UrlBox.Focus(FocusState.Keyboard);
@@ -392,17 +394,20 @@ public sealed partial class WebContentHost : Page, IDisposable
         if (args.KeyboardAccelerator.Key == WS.VirtualKey.Escape)
         {
             UrlBoxWrapper.Visibility = Visibility.Collapsed;
-            WebContentControl.Focus(FocusState.Keyboard);
+            FocusContent();
             args.Handled = true;
             return;
         }
     }
 
+    // Only used by the address bar, which is already hidden by the time we get here
     private void NavigateToUrl(string uri)
     {
         if (WebContentControl.Visibility != Visibility.Visible)
             WebContentControl.Visibility = Visibility.Visible;
         WebContentControl.CoreWebView2.Navigate(uri);
+        // Submitting an address hands the keyboard to the page, like in other browsers
+        FocusContent();
     }
 
     private async void SidebarButton_Click(object sender, RoutedEventArgs e)
@@ -548,7 +553,7 @@ public sealed partial class WebContentHost : Page, IDisposable
         {
             case Visibility.Visible:
                 UrlBoxWrapper.Visibility = Visibility.Collapsed;
-                WebContentControl.Focus(FocusState.Keyboard);
+                FocusContent();
                 break;
 
             case Visibility.Collapsed:
@@ -562,6 +567,85 @@ public sealed partial class WebContentHost : Page, IDisposable
                 break;
         }
     }
+
+    #region Keyboard focus
+    private bool _isFocusPending;
+
+    /// <summary>
+    /// Hands keyboard focus to this tab: the address box if it is open, the page otherwise.
+    /// Safe to call before the tab is shown or while its WebView2 is still starting, focus then follows as soon as it can
+    /// </summary>
+    public void FocusContent()
+    {
+        _isFocusPending = true;
+        TryApplyPendingFocus();
+    }
+
+    private void TryApplyPendingFocus()
+    {
+        // Not on screen yet, Page_Loaded tries again
+        if (!_isFocusPending || !IsLoaded)
+        {
+            return;
+        }
+
+        if (_isWebViewClosed)
+        {
+            _isFocusPending = false;
+            return;
+        }
+
+        if (UrlBoxWrapper.Visibility == Visibility.Visible)
+        {
+            _isFocusPending = false;
+            UrlBox.Focus(FocusState.Keyboard);
+            return;
+        }
+
+        if (WebContentControl.Visibility != Visibility.Visible)
+        {
+            // Still starting, CoreWebView2Initialized tries again once it shows the page.
+            // Once started there is nothing to focus, it's a blank tab whose address box was dismissed
+            if (WebContentControl.CoreWebView2 != null)
+            {
+                _isFocusPending = false;
+            }
+            return;
+        }
+
+        _isFocusPending = false;
+        FocusPage();
+    }
+
+    private void FocusPage()
+    {
+        // WinUI only passes keyboard focus on to the browser when the WebView2 *gains* XAML focus. It can still hold
+        // XAML focus while Windows gave keyboard focus to the window itself (e.g. once a modal window closed),
+        // so step off it for a moment, otherwise focusing it again would do nothing
+        if (WebContentControl.FocusState != FocusState.Unfocused)
+        {
+            bool wasTabStop = IsTabStop;
+            IsTabStop = true;
+            Focus(FocusState.Programmatic);
+            WebContentControl.Focus(FocusState.Programmatic);
+            IsTabStop = wasTabStop;
+            return;
+        }
+        // Programmatic lets the page put focus back where it was (e.g. a text field) instead of on its first element
+        WebContentControl.Focus(FocusState.Programmatic);
+    }
+
+    private void Page_Loaded(object sender, RoutedEventArgs e)
+    {
+        TryApplyPendingFocus();
+    }
+
+    private void Page_Unloaded(object sender, RoutedEventArgs e)
+    {
+        // The tab was switched away from before focus could be applied, it must not grab focus when it comes back later
+        _isFocusPending = false;
+    }
+    #endregion
 
     /*private async void OpenUrlFromClipboard_Click(object sender, RoutedEventArgs e)
     {

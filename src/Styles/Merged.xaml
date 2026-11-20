@@ -5,6 +5,8 @@
     </ResourceDictionary.MergedDictionaries>
 
     <Style x:Key="QuietButton" TargetType="Button">
+        <!--  Browser buttons leave keyboard focus where it was (usually the page), like in other browsers. Tab still reaches them  -->
+        <Setter Property="AllowFocusOnInteraction" Value="False" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="CornerRadius" Value="5" />
@@ -82,6 +84,8 @@
     </Style>
 
     <Style x:Key="SidebarButton" TargetType="Button">
+        <!--  Same as QuietButton, clicking it must not pull keyboard focus out of the page  -->
+        <Setter Property="AllowFocusOnInteraction" Value="False" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Padding" Value="0" />

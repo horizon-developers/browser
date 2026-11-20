@@ -40,7 +40,7 @@ public sealed partial class SettingsWindow : Window
     private void ModalWindow_Closed(object sender, WindowEventArgs args)
     {
         (SettingsHost.Content as SettingsView)?.HeadlessWebViewInstance.Close();
-        WindowHelper.MainWindow.Activate();
+        WindowHelper.ReturnFromModalWindow();
     }
 
     private void SettingsHost_Loaded(object sender, RoutedEventArgs e)

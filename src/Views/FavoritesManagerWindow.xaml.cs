@@ -39,7 +39,7 @@ public sealed partial class FavoritesManagerWindow : Window
 
     private void ModalWindow_Closed(object sender, WindowEventArgs args)
     {
-        WindowHelper.MainWindow.Activate();
+        WindowHelper.ReturnFromModalWindow();
     }
 
     private void WindowKeyboardAccelerator_Invoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
