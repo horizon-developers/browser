@@ -80,30 +80,30 @@
 		<PackageReference Include="CommunityToolkit.Common" Version="8.4.2" />
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
 		<PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="8.3.260402-preview2" />
-		<PackageReference Include="Microsoft.Data.Sqlite.Core" Version="11.0.0-rc.1.26425.128" />
+		<PackageReference Include="Microsoft.Data.Sqlite.Core" Version="11.0.0" />
 		<PackageReference Include="SQLitePCLRaw.provider.winsqlite3" Version="3.0.5" />
 		<!--<PackageReference Include="CommunityToolkit.WinUI.Controls.Sizers" Version="8.2.250402" />-->
-		<PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4314.35" />
-		<PackageReference Include="Microsoft.Windows.CsWin32" Version="0.3.367">
+		<PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
+		<PackageReference Include="Microsoft.Windows.CsWin32" Version="0.3.371">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
 		<PackageReference Include="Microsoft.Windows.CsWinRT" Version="2.3.1" />
 		<PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2957" />
-		<PackageReference Include="Microsoft.Windows.SDK.BuildTools.MSIX" Version="1.7.260930100">
+		<PackageReference Include="Microsoft.Windows.SDK.BuildTools.MSIX" Version="1.7.261119100">
 		  <PrivateAssets>all</PrivateAssets>
 		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
-		<PackageReference Include="Microsoft.WindowsAppSDK" Version="2.6.4" />
-		<PackageReference Include="QRCoder" Version="1.8.1" />
+		<PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.0" />
+		<PackageReference Include="QRCoder" Version="1.9.0" />
 		<Manifest Include="$(ApplicationManifest)" />
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Microsoft.WindowsAppSDK.AI" ExcludeAssets="all" Version="2.6.4" />
-		<PackageReference Include="Microsoft.WindowsAppSDK.ML" ExcludeAssets="all" Version="2.6.4" />
+		<PackageReference Include="Microsoft.WindowsAppSDK.AI" ExcludeAssets="all" Version="2.7.0" />
+		<PackageReference Include="Microsoft.WindowsAppSDK.ML" ExcludeAssets="all" Version="2.7.0" />
 		<PackageReference Include="Microsoft.Windows.AI.MachineLearning" ExcludeAssets="all" Version="2.5.96" />
-		<PackageReference Include="Microsoft.WindowsAppSDK.Widgets" ExcludeAssets="all" Version="2.6.4" />
+		<PackageReference Include="Microsoft.WindowsAppSDK.Widgets" ExcludeAssets="all" Version="2.7.0" />
 	</ItemGroup>
 	<!--
     Defining the "Msix" ProjectCapability here allows the Single-project MSIX Packaging
