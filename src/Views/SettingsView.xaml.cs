@@ -280,8 +280,9 @@ public sealed partial class SettingsView : Page
                 string sysversion = Environment.OSVersion.VersionString;
                 string appsdkversion = $"{Microsoft.WindowsAppSDK.Release.Major}.{Microsoft.WindowsAppSDK.Release.Minor}.{Microsoft.WindowsAppSDK.Release.Patch} ({Microsoft.WindowsAppSDK.Release.Channel})";
                 string wv2version = CoreWebView2Environment.GetAvailableBrowserVersionString();
+                string winsqlite3version = FileVersionInfo.GetVersionInfo(Path.Combine(Environment.SystemDirectory, "winsqlite3.dll")).FileVersion ?? "Unknown";
 
-                string debugCombinedString = $"Horizon Version {appver} ({apparch})\n.NET Version {dotnetver}\nWinAppSdk Version {appsdkversion}\nSystem {sysversion} ({sysarch})\nWebView2Runtime Version {wv2version}\n";
+                string debugCombinedString = $"Horizon Version: {appver} ({apparch})\n.NET Version: {dotnetver}\nWinAppSdk Version: {appsdkversion}\nSystem: {sysversion} ({sysarch})\nWebView2Runtime Version: {wv2version}\nWinSQLite3 Version: {winsqlite3version}";
 
                 ContentDialog BuildInfoDialog = new()
                 {
