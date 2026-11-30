@@ -67,6 +67,12 @@
 		<EmbeddedResource Include="Assets\JS\readability.js" LogicalName="Horizon.readability_module.js" />
 	</ItemGroup>
 	
+	<Target Name="RemoveUniversalBGTask" AfterTargets="ResolvePackageAssets">
+		<ItemGroup>
+			<NativeCopyLocalItems Remove="@(NativeCopyLocalItems)" Condition="'%(Filename)%(Extension)' == 'Microsoft.Windows.ApplicationModel.Background.UniversalBGTask.dll'" />
+		</ItemGroup>
+	</Target>
+
 	<Target Name="GetGitCommit" BeforeTargets="BeforeBuild">
 		<Exec Command="git rev-parse --short HEAD" ConsoleToMSBuild="true" ContinueOnError="true">
 			<Output TaskParameter="ConsoleOutput" PropertyName="GitCommitHash" />
