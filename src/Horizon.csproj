@@ -80,7 +80,8 @@
 		<PackageReference Include="CommunityToolkit.Common" Version="8.4.2" />
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
 		<PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="8.3.260402-preview2" />
-		<PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.0-rc.1.26425.128" />
+		<PackageReference Include="Microsoft.Data.Sqlite.Core" Version="11.0.0-rc.1.26425.128" />
+		<PackageReference Include="SQLitePCLRaw.provider.winsqlite3" Version="3.0.5" />
 		<!--<PackageReference Include="CommunityToolkit.WinUI.Controls.Sizers" Version="8.2.250402" />-->
 		<PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4314.35" />
 		<PackageReference Include="Microsoft.Windows.CsWin32" Version="0.3.367">

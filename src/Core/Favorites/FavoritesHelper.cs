@@ -11,6 +11,7 @@ public class FavoritesHelper
     // https://learn.microsoft.com/en-us/windows/apps/develop/data-access/sqlite-data-access
     static FavoritesHelper()
     {
+        SQLitePCL.raw.SetProvider(new SQLitePCL.SQLite3Provider_winsqlite3());
         InitializeDatabase();
     }
 
