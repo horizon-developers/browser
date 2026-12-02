@@ -73,6 +73,13 @@
 		</ItemGroup>
 	</Target>
 
+	<!-- Library .pri files (e.g. CommunityToolkit) are already merged into resources.pri; don't also ship them loose in the MSIX -->
+	<Target Name="RemoveMergedLibraryPriFiles" AfterTargets="_ComputeAppxPackagePayload">
+		<ItemGroup>
+			<AppxPackagePayload Remove="@(AppxPackagePayload)" Condition="'%(Extension)' == '.pri' And '%(TargetPath)' != 'resources.pri'" />
+		</ItemGroup>
+	</Target>
+
 	<Target Name="GetGitCommit" BeforeTargets="BeforeBuild">
 		<Exec Command="git rev-parse --short HEAD" ConsoleToMSBuild="true" ContinueOnError="true">
 			<Output TaskParameter="ConsoleOutput" PropertyName="GitCommitHash" />
