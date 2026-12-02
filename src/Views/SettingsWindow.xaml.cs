@@ -2,7 +2,6 @@ namespace Horizon.Views;
 
 public sealed partial class SettingsWindow : Window
 {
-    public readonly WebView2 HeadlessWebViewInstance = new();
     public SettingsWindow()
     {
         InitializeComponent();
@@ -37,7 +36,7 @@ public sealed partial class SettingsWindow : Window
 
         Closed += ModalWindow_Closed;
 
-        InitHeadless();
+        UpdateSetDownloadFolderSettingsCardDescription();
     }
 
     // The toggles bind to this two-way
@@ -45,7 +44,6 @@ public sealed partial class SettingsWindow : Window
 
     private void ModalWindow_Closed(object sender, WindowEventArgs args)
     {
-        HeadlessWebViewInstance.Close();
         WindowHelper.ReturnFromModalWindow();
     }
 
@@ -65,12 +63,6 @@ public sealed partial class SettingsWindow : Window
     private void WindowKeyboardAccelerator_Invoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
     {
         this.Close();
-    }
-
-    private async void InitHeadless()
-    {
-        await HeadlessWebViewInstance.EnsureCoreWebView2Async(await GlobalEnvironment.GetDefault());
-        UpdateSetDownloadFolderSettingsCardDescription();
     }
 
     private async void UserPictureDisplay_Loaded(object sender, RoutedEventArgs e)
@@ -98,9 +90,9 @@ public sealed partial class SettingsWindow : Window
         await WS.Launcher.LaunchFolderAsync(FolderHelper.LocalFolder);
     }
 
-    private void UpdateSetDownloadFolderSettingsCardDescription()
+    private async void UpdateSetDownloadFolderSettingsCardDescription()
     {
-        CoreWebView2Profile profile = HeadlessWebViewInstance.CoreWebView2.Profile;
+        CoreWebView2Profile profile = await GlobalEnvironment.GetDefaultProfileAsync();
         SetDownloadFolderSettingsCard.Description = profile.DefaultDownloadFolderPath;
     }
 
@@ -121,7 +113,7 @@ public sealed partial class SettingsWindow : Window
         var folder = await openPicker.PickSingleFolderAsync();
         if (folder != null)
         {
-            CoreWebView2Profile profile = HeadlessWebViewInstance.CoreWebView2.Profile;
+            CoreWebView2Profile profile = await GlobalEnvironment.GetDefaultProfileAsync();
             profile.DefaultDownloadFolderPath = folder.Path;
         }
 
@@ -167,7 +159,8 @@ public sealed partial class SettingsWindow : Window
     #region Extensions
     private async Task<IReadOnlyList<CoreWebView2BrowserExtension>> GetExtensionListAsync()
     {
-        IReadOnlyList<CoreWebView2BrowserExtension> extensions = await HeadlessWebViewInstance.CoreWebView2.Profile.GetBrowserExtensionsAsync();
+        CoreWebView2Profile profile = await GlobalEnvironment.GetDefaultProfileAsync();
+        IReadOnlyList<CoreWebView2BrowserExtension> extensions = await profile.GetBrowserExtensionsAsync();
 #if DEBUG
         foreach (CoreWebView2BrowserExtension extension in extensions)
         {
@@ -192,7 +185,8 @@ public sealed partial class SettingsWindow : Window
         {
             try
             {
-                await HeadlessWebViewInstance.CoreWebView2.Profile.AddBrowserExtensionAsync(folder.Path);
+                CoreWebView2Profile profile = await GlobalEnvironment.GetDefaultProfileAsync();
+                await profile.AddBrowserExtensionAsync(folder.Path);
             }
             catch (Exception ex)
             {
