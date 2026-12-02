@@ -104,8 +104,8 @@
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
 		<PackageReference Include="Microsoft.Windows.CsWinRT" Version="2.3.1" />
-		<PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2957" />
-		<PackageReference Include="Microsoft.Windows.SDK.BuildTools.MSIX" Version="1.7.261119100">
+		<PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.3231" />
+		<PackageReference Include="Microsoft.Windows.SDK.BuildTools.MSIX" Version="1.7.261201100">
 		  <PrivateAssets>all</PrivateAssets>
 		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
@@ -117,7 +117,7 @@
 	<ItemGroup>
 		<PackageReference Include="Microsoft.WindowsAppSDK.AI" ExcludeAssets="all" Version="2.7.0" />
 		<PackageReference Include="Microsoft.WindowsAppSDK.ML" ExcludeAssets="all" Version="2.7.0" />
-		<PackageReference Include="Microsoft.Windows.AI.MachineLearning" ExcludeAssets="all" Version="2.5.96" />
+		<PackageReference Include="Microsoft.Windows.AI.MachineLearning" ExcludeAssets="all" Version="2.6.93" />
 		<PackageReference Include="Microsoft.WindowsAppSDK.Widgets" ExcludeAssets="all" Version="2.7.0" />
 	</ItemGroup>
 	<!--
